@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Implementación - Transportes Montero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+        }
+        
+        .header h1 {
+            color: #002850;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 18px;
+            font-weight: 300;
+        }
+        
+        .header .project-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .header .project-info p {
+            margin: 5px 0;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        .section-number {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        
+        .section-title {
+            color: #002850;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-content {
+            padding-left: 55px;
+        }
+        
+        .subsection {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .subsection h3 {
+            color: #007bff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .subsection p {
+            margin-bottom: 12px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .code-reference {
+            background: #002850;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            display: inline-block;
+            margin: 2px 0;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .api-box {
+            background: #e7f3ff;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .api-box strong {
+            color: #007bff;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .file-path {
+            background: #28a745;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        
+        .implementation-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .implementation-note strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .summary-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .summary-box h3 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .summary-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .summary-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #155724;
+        }
+        
+        .summary-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 40px;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📄 Documentación de Implementación</h1>
+            <p class="subtitle">Proyecto Web - Transportes Montero</p>
+            <div class="project-info">
+                <p><strong>Proyecto:</strong> Sitio Web Transportes Montero</p>
+                <p><strong>Fecha:</strong> Diciembre 2025</p>
+                <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript, jQuery, Bootstrap</p>
+            </div>
+        </div>
+
+        <!-- INTRODUCCIÓN -->
+        <div style="background: #e7f3ff; padding: 25px; border-radius: 8px; margin-bottom: 40px;">
+            <h2 style="color: #007bff; margin-bottom: 15px;">📋 Introducción</h2>
+            <p style="color: #555; line-height: 1.8;">
+                Este documento detalla la implementación de tres requisitos técnicos fundamentales en el proyecto 
+                web de Transportes Montero. Cada sección describe dónde y cómo se aplicaron las funcionalidades 
+                solicitadas, incluyendo referencias específicas a archivos y líneas de código.
+            </p>
+        </div>
+
+        <!-- SECCIÓN 1: API REST EXTERNA -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">1</span>
+                API REST Externa
+            </h2>
+            
+            <div class="section-content">
+                <p style="margin-bottom: 25px; font-size: 16px; color: #555;">
+                    Se implementó el consumo de <strong>dos APIs REST externas</strong> que agregan funcionalidades 
+                    importantes para los usuarios del sitio web de Transportes Montero.
+                </p>
+
+                <!-- API 1 -->
+                <div class="subsection">
+                    <h3>🌐 API de Tipo de Cambio (ExchangeRate-API)</h3>
+                    
+                    <div class="api-box">
+                        <strong>Endpoint utilizado:</strong>
+                        <code style="background: white; padding: 8px; display: block; border-radius: 4px; margin-top: 8px;">
+                            https://api.exchangerate-api.com/v4/latest/USD
+                        </code>
+                    </div>
+                    
+                    <p><strong>Ubicación del código:</strong></p>
+                    <span class="file-path">📁 assets/js/info-importante.js</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Función principal:</strong></p>
+                    <span class="code-reference">async function obtenerTipoCambio()</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <ul class="feature-list">
+                        <li>Obtiene el tipo de cambio USD a CRC en tiempo real</li>
+                        <li>Muestra conversiones rápidas para montos comunes ($50, $100, $500)</li>
+                        <li>Actualiza automáticamente cada 30 minutos</li>
+                        <li>Manejo de errores con try-catch y mensajes informativos</li>
+                    </ul>
+
+                    <div class="implementation-note">
+                        <strong>💡 Por qué es útil:</strong>
+                        Los clientes pueden realizar pagos en dólares. Esta funcionalidad les permite 
+                        planificar mejor su presupuesto conociendo el tipo de cambio actual.
+                    </div>
+                </div>
+
+                <!-- API 2 -->
+                <div class="subsection">
+                    <h3>📅 API de Días Feriados (Nager.Date API)</h3>
+                    
+                    <div class="api-box">
+                        <strong>Endpoint utilizado:</strong>
+                        <code style="background: white; padding: 8px; display: block; border-radius: 4px; margin-top: 8px;">
+                            https://date.nager.at/api/v3/PublicHolidays/2025/CR
+                        </code>
+                    </div>
+                    
+                    <p><strong>Ubicación del código:</strong></p>
+                    <span class="file-path">📁 assets/js/info-importante.js</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Función principal:</strong></p>
+                    <span class="code-reference">async function obtenerDiasFeriados()</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <ul class="feature-list">
+                        <li>Obtiene los días feriados oficiales de Costa Rica</li>
+                        <li>Filtra y muestra solo los próximos 3 días feriados</li>
+                        <li>Calcula y muestra los días restantes hasta cada feriado</li>
+                        <li>Formatea las fechas en español con día de la semana</li>
+                        <li>Indica si el feriado es nacional o regional</li>
+                    </ul>
+
+                    <div class="implementation-note">
+                        <strong>💡 Por qué es útil:</strong>
+                        Los días feriados afectan los tiempos de entrega y disponibilidad de servicio. 
+                        Esta información ayuda a los clientes a planificar sus transportes con anticipación.
+                    </div>
+                </div>
+
+                <!-- Implementación técnica -->
+                <div class="subsection">
+                    <h3>⚙️ Implementación Técnica</h3>
+                    
+                    <p><strong>Método de carga:</strong></p>
+                    <span class="code-reference">Promise.all([obtenerTipoCambio(), obtenerDiasFeriados()])</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Características técnicas:</strong></p>
+                    <ul class="feature-list">
+                        <li>Uso de <span class="highlight">async/await</span> para manejo de peticiones asíncronas</li>
+                        <li>Carga paralela de ambas APIs con <span class="highlight">Promise.all()</span></li>
+                        <li>Indicador de carga mientras se obtienen los datos</li>
+                        <li>Manejo robusto de errores con try-catch</li>
+                        <li>Actualización automática cada 30 minutos con setInterval</li>
+                        <li>Renderizado dinámico del HTML con los datos obtenidos</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
+                    <span class="file-path">📁 index.html</span> <span style="color: #666;">(Sección "Información Importante")</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: JSON LOCAL COMO API REST -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">2</span>
+                Archivos JSON Locales (API REST Local)
+            </h2>
+            
+            <div class="section-content">
+                <p style="margin-bottom: 25px; font-size: 16px; color: #555;">
+                    Se crearon <strong>archivos JSON</strong> dentro del proyecto que se consumen mediante 
+                    <span class="highlight">fetch()</span> simulando un API REST local. Esto permite cargar 
+                    contenido dinámicamente sin recargar la página.
+                </p>
+
+                <!-- JSON 1: Servicios -->
+                <div class="subsection">
+                    <h3>🚛 JSON de Servicios</h3>
+                    
+                    <p><strong>Archivo JSON:</strong></p>
+                    <span class="file-path">📁 assets/data/services.json</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Script de consumo:</strong></p>
+                    <span class="file-path">📁 assets/js/services.js</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Función principal:</strong></p>
+                    <span class="code-reference">async function CallServiceServicios(tipo)</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <ul class="feature-list">
+                        <li>Carga dinámica de todos los servicios desde JSON</li>
+                        <li>Sistema de filtros por tipo (ALL, MAQUINARIA, MATERIALES, MUDANZAS)</li>
+                        <li>Renderizado dinámico de cards de servicios</li>
+                        <li>Imágenes, descripciones y precios cargados desde JSON</li>
+                        <li>Manejo de errores con función mostrarErrorCarga()</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
+                    <span class="file-path">📁 services.html</span>
+                </div>
+
+                <!-- JSON 2: Fotos -->
+                <div class="subsection">
+                    <h3>📸 JSON de Fotografías</h3>
+                    
+                    <p><strong>Archivo JSON:</strong></p>
+                    <span class="file-path">📁 assets/data/mis-fotos.json</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Script de consumo:</strong></p>
+                    <span class="code-reference">fetch("assets/data/mis-fotos.json")</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <ul class="feature-list">
+                        <li>Carga dinámica de imagen personal</li>
+                        <li>Incluye descripción alternativa (alt) para accesibilidad</li>
+                        <li>Renderizado automático en contenedor específico</li>
+                        <li>Manejo de errores con mensaje informativo</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
+                    <span class="file-path">📁 about.html</span>
+                </div>
+
+                <!-- JSON 3: Multimedia -->
+                <div class="subsection">
+                    <h3>🎥 JSON de Multimedia</h3>
+                    
+                    <p><strong>Archivo JSON:</strong></p>
+                    <span class="file-path">📁 assets/data/about-media.json</span>
+                    
+                    <p style="margin-top: 15px;"><strong>Script de consumo:</strong></p>
+                    <span class="code-reference">fetch('assets/data/about-media.json')</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <ul class="feature-list">
+                        <li>Carga de imagen de identidad corporativa</li>
+                        <li>Generación dinámica de galería de videos</li>
+                        <li>Creación automática de elementos video con controles</li>
+                        <li>Sistema responsive con Bootstrap grid (col-lg-4 col-md-6)</li>
+                        <li>Manejo de errores en consola</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
+                    <span class="file-path">📁 about.html</span> <span style="color: #666;">(Sección "Acerca de" y Galería)</span>
+                </div>
+
+                <!-- Implementación técnica JSON -->
+                <div class="subsection">
+                    <h3>⚙️ Implementación Técnica</h3>
+                    
+                    <p><strong>Características técnicas:</strong></p>
+                    <ul class="feature-list">
+                        <li>Uso de <span class="highlight">fetch() API</span> nativa de JavaScript</li>
+                        <li>Conversión de respuesta con <span class="highlight">.json()</span></li>
+                        <li>Manipulación del DOM con <span class="highlight">innerHTML</span></li>
+                        <li>Creación dinámica de elementos con <span class="highlight">createElement()</span></li>
+                        <li>Promesas con .then() y .catch() para manejo de errores</li>
+                        <li>Console.log para depuración y seguimiento</li>
+                    </ul>
+
+                    <div class="implementation-note">
+                        <strong>💡 Ventaja de este enfoque:</strong>
+                        Los archivos JSON pueden actualizarse sin modificar el código JavaScript. 
+                        Esto facilita el mantenimiento y la escalabilidad del sitio web.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: JQUERY -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">3</span>
+                Biblioteca jQuery
+            </h2>
+            
+            <div class="section-content">
+                <p style="margin-bottom: 25px; font-size: 16px; color: #555;">
+                    Se implementó <strong>jQuery 3.7.1</strong> para mejorar la interactividad y experiencia 
+                    de usuario del sitio web mediante efectos, animaciones y validaciones del DOM.
+                </p>
+
+                <!-- Archivo principal -->
+                <div class="api-box" style="background: #f0f0f0; border-color: #6c757d;">
+                    <strong style="color: #6c757d;">📁 Archivo principal de jQuery:</strong>
+                    <span class="file-path">assets/js/jquery-effects.js</span>
+                </div>
+
+                <!-- Funcionalidad 1 -->
+                <div class="subsection">
+                    <h3>🎯 Navegación con Scroll Effect</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$(window).scroll(function() {...})</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Detecta cuando el usuario hace scroll más de 100px</li>
+                        <li>Agrega clase <span class="highlight">.navbar-scrolled</span> al header</li>
+                        <li>Cambia el fondo del navbar a oscuro semi-transparente</li>
+                        <li>Reduce el tamaño del logo/sitename</li>
+                        <li>Agrega sombra para mejor visibilidad</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>CSS complementario:</strong></p>
+                    <span class="file-path">📁 assets/css/jquery-styles.css</span>
+                    <span class="code-reference">.navbar-scrolled</span>
+                </div>
+
+                <!-- Funcionalidad 2 -->
+                <div class="subsection">
+                    <h3>⚡ Smooth Scroll en Enlaces Internos</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('a[href^="#"]').on('click', function(e) {...})</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Selecciona todos los enlaces que apuntan a secciones internas (#)</li>
+                        <li>Previene el comportamiento por defecto del navegador</li>
+                        <li>Realiza scroll animado suave hacia la sección destino</li>
+                        <li>Ajusta 80px del top para compensar el navbar fijo</li>
+                        <li>Duración de animación: 800ms con efecto 'swing'</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 3 -->
+                <div class="subsection">
+                    <h3>🎴 Efectos Hover en Cards</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('.services .card').hover(...)</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Detecta cuando el mouse entra/sale de una card de servicio</li>
+                        <li>Agrega clase <span class="highlight">.card-hover-effect</span></li>
+                        <li>Eleva la card con translateY(-10px)</li>
+                        <li>Aumenta la sombra para efecto de profundidad</li>
+                        <li>Hace zoom en la imagen (scale 1.1)</li>
+                        <li>Transiciones suaves de 0.4s</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 4 -->
+                <div class="subsection">
+                    <h3>⬆️ Botón Scroll to Top</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('#scroll-top').on('click', ...)</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Muestra el botón solo cuando scroll > 300px</li>
+                        <li>Usa fadeIn() y fadeOut() de jQuery</li>
+                        <li>Al hacer clic, anima el scroll a posición 0 (top)</li>
+                        <li>Duración de 800ms con efecto 'swing'</li>
+                        <li>Efecto hover con scale y sombra mejorada</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 5 -->
+                <div class="subsection">
+                    <h3>📊 Animación de Estadísticas</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">function checkStatsVisibility()</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Detecta cuando los elementos .stats-item entran en el viewport</li>
+                        <li>Calcula la posición del scroll y altura de ventana</li>
+                        <li>Agrega clase .animated solo cuando son visibles</li>
+                        <li>Aplica animación bounceIn con CSS</li>
+                        <li>Evita repetir animación con verificación de clase</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Animación CSS asociada:</strong></p>
+                    <span class="code-reference">@keyframes bounceIn</span>
+                </div>
+
+                <!-- Funcionalidad 6 -->
+                <div class="subsection">
+                    <h3>🌄 Efecto Parallax en Hero</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('.hero-bg').css({transform: ...})</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Lee la posición del scroll continuamente</li>
+                        <li>Aplica translateY al fondo hero con factor 0.3</li>
+                        <li>Reduce la opacidad gradualmente al hacer scroll</li>
+                        <li>Crea efecto de profundidad y movimiento</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 7 -->
+                <div class="subsection">
+                    <h3>🎯 Indicador de Sección Activa</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('.navmenu a').each(function() {...})</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Monitorea el scroll y posición de cada sección</li>
+                        <li>Compara posición del viewport con secciones</li>
+                        <li>Agrega clase .active al enlace de navegación correspondiente</li>
+                        <li>Remueve clase .active de otros enlaces</li>
+                        <li>Crea subrayado animado con ::after en CSS</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 8 -->
+                <div class="subsection">
+                    <h3>🔘 Efectos Hover en Botones</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('.btn, .btn-getstarted').hover(...)</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Aplica transformación al hacer hover</li>
+                        <li>Eleva el botón 2px con translateY</li>
+                        <li>Aumenta ligeramente el tamaño con scale(1.02)</li>
+                        <li>Agrega box-shadow para efecto de profundidad</li>
+                        <li>Transiciones suaves de 0.3s</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 9 -->
+                <div class="subsection">
+                    <h3>🖼️ Lazy Loading de Imágenes</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('img').on('load', function() {...})</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Selecciona todas las imágenes del documento</li>
+                        <li>Inicia con opacity: 0 (invisible)</li>
+                        <li>Detecta cuando cada imagen termina de cargar</li>
+                        <li>Anima la opacidad a 1 con .animate()</li>
+                        <li>Verifica si la imagen ya estaba cargada (this.complete)</li>
+                    </ul>
+                </div>
+
+                <!-- Funcionalidad 10 -->
+                <div class="subsection">
+                    <h3>📱 Iconos Sociales Animados</h3>
+                    
+                    <p><strong>Código implementado:</strong></p>
+                    <span class="code-reference">$('.social-links a').hover(...)</span>
+                    
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
+                    <ul class="feature-list">
+                        <li>Detecta hover en iconos de redes sociales</li>
+                        <li>Eleva el icono 3px con translateY</li>
+                        <li>Aumenta tamaño con scale(1.1)</li>
+                        <li>Aplica animación pulse en CSS</li>
+                        <li>Transiciones suaves de 0.3s</li>
+                    </ul>
+                </div>
+
+                <!-- Resumen técnico jQuery -->
+                <div class="subsection">
+                    <h3>⚙️ Características Técnicas de jQuery</h3>
+                    
+                    <p><strong>Métodos jQuery utilizados:</strong></p>
+                    <ul class="feature-list">
+                        <li><span class="highlight">$(document).ready()</span> - Ejecuta código cuando DOM está listo</li>
+                        <li><span class="highlight">$(window).scroll()</span> - Detecta eventos de scroll</li>
+                        <li><span class="highlight">.hover()</span> - Maneja eventos mouseenter y mouseleave</li>
+                        <li><span class="highlight">.on('click')</span> - Adjunta event listeners</li>
+                        <li><span class="highlight">.animate()</span> - Crea animaciones personalizadas</li>
+                        <li><span class="highlight">.css()</span> - Manipula estilos CSS dinámicamente</li>
+                        <li><span class="highlight">.addClass() / .removeClass()</span> - Manipula clases</li>
+                        <li><span class="highlight">.fadeIn() / .fadeOut()</span> - Efectos de aparición</li>
+                        <li><span class="highlight">.each()</span> - Itera sobre elementos seleccionados</li>
+                        <li><span class="highlight">$(selector)</span> - Selección de elementos del DOM</li>
+                    </ul>
+
+                    <div class="implementation-note">
+                        <strong>💡 Ventajas de usar jQuery:</strong>
+                        jQuery simplifica la manipulación del DOM, manejo de eventos y animaciones. 
+                        Su sintaxis concisa reduce el código necesario y mejora la compatibilidad entre navegadores.
+                    </div>
+                </div>
+
+                <!-- Páginas donde se aplica -->
+                <div class="subsection">
+                    <h3>📄 Páginas Donde se Aplica</h3>
+                    
+                    <p><strong>jQuery está activo en todas las páginas del sitio:</strong></p>
+                    <ul class="feature-list">
+                        <li><span class="file-path">index.html</span> - Página principal (Home)</li>
+                        <li><span class="file-path">about.html</span> - Página Acerca de</li>
+                        <li><span class="file-path">services.html</span> - Página de Servicios</li>
+                        <li><span class="file-path">contact.html</span> - Página de Contacto</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Archivos de jQuery:</strong></p>
+                    <span class="file-path">📁 assets/js/jquery-effects.js</span> <span style="color: #666;">(JavaScript)</span><br>
+                    <span class="file-path">📁 assets/css/jquery-styles.css</span> <span style="color: #666;">(Estilos CSS)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUMEN EJECUTIVO -->
+        <div class="summary-box">
+            <h3>✅ Resumen de Cumplimiento</h3>
+            <p style="margin-bottom: 15px; color: #155724;">
+                El proyecto cumple satisfactoriamente con los tres requisitos solicitados:
+            </p>
+            <ul>
+                <li><strong>Requisito 1:</strong> Se implementaron 2 APIs REST externas (Tipo de Cambio y Días Feriados) que agregan valor al negocio</li>
+                <li><strong>Requisito 2:</strong> Se crearon 3 archivos JSON locales (services.json, mis-fotos.json, about-media.json) consumidos dinámicamente</li>
+                <li><strong>Requisito 3:</strong> Se implementó jQuery con 10+ funcionalidades diferentes para mejorar la experiencia de usuario</li>
+            </ul>
+        </div>
+
+        <!-- TABLA DE ARCHIVOS -->
+        <div style="margin-top: 40px;">
+            <h2 style="color: #002850; margin-bottom: 25px; font-size: 24px;">📂 Índice de Archivos Implementados</h2>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr style="background: #002850; color: white;">
+                        <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Archivo</th>
+                        <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Descripción</th>
+                        <th style="padding: 15px; text-align: center; border: 1px solid #ddd;">Requisito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/js/info-importante.js</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Consumo de APIs REST externas</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>1</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/data/services.json</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">JSON de servicios</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
+                    </tr>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/data/mis-fotos.json</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">JSON de fotografías</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/data/about-media.json</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">JSON de multimedia</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
+                    </tr>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/js/services.js</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Consumo de services.json</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/js/jquery-effects.js</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Implementación de jQuery</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>3</strong></td>
+                    </tr>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/css/jquery-styles.css</code></td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Estilos para efectos jQuery</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>3</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CONCLUSIONES -->
+        <div style="margin-top: 50px; padding: 30px; background: #e7f3ff; border-radius: 8px; border-left: 5px solid #007bff;">
+            <h2 style="color: #007bff; margin-bottom: 20px; font-size: 24px;">💼 Conclusiones</h2>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 15px;">
+                El proyecto de Transportes Montero integra exitosamente tecnologías modernas de desarrollo web, 
+                cumpliendo con todos los requisitos técnicos establecidos. La implementación demuestra:
+            </p>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 8px 0; color: #555;">
+                    ✓ <strong>Consumo eficiente de APIs externas</strong> que agregan valor real al negocio
+                </li>
+                <li style="padding: 8px 0; color: #555;">
+                    ✓ <strong>Arquitectura escalable</strong> con contenido dinámico mediante JSON
+                </li>
+                <li style="padding: 8px 0; color: #555;">
+                    ✓ <strong>Experiencia de usuario mejorada</strong> con interacciones fluidas mediante jQuery
+                </li>
+                <li style="padding: 8px 0; color: #555;">
+                    ✓ <strong>Código limpio y documentado</strong> que facilita el mantenimiento
+                </li>
+                <li style="padding: 8px 0; color: #555;">
+                    ✓ <strong>Manejo robusto de errores</strong> en todas las operaciones asíncronas
+                </li>
+            </ul>
+            <p style="color: #555; line-height: 1.8; margin-top: 20px;">
+                Cada funcionalidad fue diseñada pensando en la utilidad para los clientes de Transportes Montero, 
+                proporcionando información relevante y mejorando la navegación del sitio web.
+            </p>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p style="margin-bottom: 8px;">
+                <strong>Transportes Montero</strong> - Proyecto Web 2025
+            </p>
+            <p style="font-size: 13px; color: #999;">
+                Documento generado el 06 de Diciembre de 2025
+            </p>
+            <p style="font-size: 13px; color: #999; margin-top: 15px;">
+                Este documento detalla la implementación técnica de los requisitos solicitados
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Imprimir automáticamente al cargar
+        window.onload = function() {
+            // Esperar un momento para que se carguen los estilos
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        };
+    </script>
+</body>
+</html>
