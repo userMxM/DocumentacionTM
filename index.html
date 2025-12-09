@@ -79,6 +79,7 @@
             font-size: 20px;
             margin-right: 15px;
             vertical-align: middle;
+            flex-shrink: 0;
         }
         
         .section-title {
@@ -124,6 +125,7 @@
             font-size: 13px;
             display: inline-block;
             margin: 2px 0;
+            word-break: break-all;
         }
         
         .highlight {
@@ -169,6 +171,16 @@
             font-size: 16px;
         }
         
+        .api-box code {
+            background: white;
+            padding: 8px;
+            display: block;
+            border-radius: 4px;
+            margin-top: 8px;
+            word-break: break-all;
+            font-size: 12px;
+        }
+        
         .file-path {
             background: #28a745;
             color: white;
@@ -178,6 +190,7 @@
             display: inline-block;
             margin: 8px 0;
             font-size: 13px;
+            word-break: break-all;
         }
         
         .implementation-note {
@@ -235,6 +248,393 @@
             left: 0;
             font-weight: bold;
         }
+
+        .intro-box {
+            background: #e7f3ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .intro-box h2 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .intro-box p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .conclusion-box {
+            margin-top: 50px;
+            padding: 30px;
+            background: #e7f3ff;
+            border-radius: 8px;
+            border-left: 5px solid #007bff;
+        }
+
+        .conclusion-box h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .conclusion-box p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .conclusion-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .conclusion-box li {
+            padding: 8px 0;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table thead {
+            background: #002850;
+            color: white;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table code {
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .table-wrapper {
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+
+        .table-wrapper h2 {
+            color: #002850;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        /* RESPONSIVE STYLES */
+        
+        /* Tablets (768px and below) */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header .subtitle {
+                font-size: 16px;
+            }
+
+            .header .project-info {
+                padding: 12px;
+            }
+
+            .header .project-info p {
+                font-size: 13px;
+            }
+
+            .section-title {
+                font-size: 20px;
+                flex-wrap: wrap;
+            }
+
+            .section-number {
+                width: 35px;
+                height: 35px;
+                line-height: 35px;
+                font-size: 18px;
+                margin-right: 10px;
+            }
+
+            .section-content {
+                padding-left: 0;
+            }
+
+            .subsection {
+                padding: 20px 15px;
+            }
+
+            .subsection h3 {
+                font-size: 16px;
+            }
+
+            .code-reference {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+
+            .file-path {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .api-box {
+                padding: 15px;
+            }
+
+            .api-box strong {
+                font-size: 14px;
+            }
+
+            .api-box code {
+                font-size: 11px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            table th,
+            table td {
+                padding: 10px 8px;
+            }
+
+            .summary-box,
+            .conclusion-box,
+            .intro-box {
+                padding: 20px 15px;
+            }
+
+            .summary-box h3,
+            .conclusion-box h2 {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile phones (480px and below) */
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 15px 5px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            }
+
+            .header {
+                margin-bottom: 30px;
+                padding-bottom: 20px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .header .subtitle {
+                font-size: 14px;
+            }
+
+            .header .project-info {
+                padding: 10px;
+                width: 100%;
+            }
+
+            .header .project-info p {
+                font-size: 12px;
+            }
+
+            .section {
+                margin-bottom: 30px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .section-number {
+                width: 30px;
+                height: 30px;
+                line-height: 30px;
+                font-size: 16px;
+                margin-right: 8px;
+            }
+
+            .subsection {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            .subsection h3 {
+                font-size: 15px;
+                margin-bottom: 12px;
+            }
+
+            .subsection p {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .code-reference {
+                font-size: 10px;
+                padding: 2px 5px;
+                display: block;
+                margin: 5px 0;
+            }
+
+            .file-path {
+                font-size: 10px;
+                padding: 5px 8px;
+                display: block;
+                margin: 5px 0;
+            }
+
+            .api-box {
+                padding: 12px;
+            }
+
+            .api-box strong {
+                font-size: 13px;
+            }
+
+            .api-box code {
+                font-size: 10px;
+                padding: 6px;
+            }
+
+            .feature-list li {
+                padding: 8px 0;
+                padding-left: 25px;
+                font-size: 14px;
+            }
+
+            .feature-list li:before {
+                font-size: 16px;
+            }
+
+            .implementation-note {
+                padding: 12px;
+            }
+
+            .implementation-note strong {
+                font-size: 14px;
+            }
+
+            table {
+                font-size: 11px;
+                display: block;
+                overflow-x: auto;
+            }
+
+            table th,
+            table td {
+                padding: 8px 5px;
+                min-width: 100px;
+            }
+
+            table code {
+                font-size: 10px;
+            }
+
+            .summary-box,
+            .conclusion-box,
+            .intro-box {
+                padding: 15px 12px;
+            }
+
+            .summary-box h3,
+            .conclusion-box h2,
+            .intro-box h2 {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .summary-box p,
+            .conclusion-box p,
+            .intro-box p {
+                font-size: 14px;
+            }
+
+            .summary-box li,
+            .conclusion-box li {
+                font-size: 13px;
+                padding: 6px 0;
+                padding-left: 20px;
+            }
+
+            .footer {
+                margin-top: 40px;
+                padding-top: 20px;
+                font-size: 12px;
+            }
+
+            .table-wrapper h2 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Very small devices (360px and below) */
+        @media screen and (max-width: 360px) {
+            body {
+                font-size: 13px;
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .header .subtitle {
+                font-size: 13px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .subsection h3 {
+                font-size: 14px;
+            }
+
+            .code-reference,
+            .file-path {
+                font-size: 9px;
+            }
+
+            table {
+                font-size: 10px;
+            }
+
+            table th,
+            table td {
+                padding: 6px 4px;
+            }
+        }
         
         @media print {
             body {
@@ -267,9 +667,9 @@
         </div>
 
         <!-- INTRODUCCIÓN -->
-        <div style="background: #e7f3ff; padding: 25px; border-radius: 8px; margin-bottom: 40px;">
-            <h2 style="color: #007bff; margin-bottom: 15px;">📋 Introducción</h2>
-            <p style="color: #555; line-height: 1.8;">
+        <div class="intro-box">
+            <h2>📋 Introducción</h2>
+            <p>
                 Este documento detalla la implementación de tres requisitos técnicos fundamentales en el proyecto 
                 web de Transportes Montero. Cada sección describe dónde y cómo se aplicaron las funcionalidades 
                 solicitadas, incluyendo referencias específicas a archivos y líneas de código.
@@ -280,7 +680,7 @@
         <div class="section">
             <h2 class="section-title">
                 <span class="section-number">1</span>
-                API REST Externa
+                <span>API REST Externa</span>
             </h2>
             
             <div class="section-content">
@@ -295,9 +695,7 @@
                     
                     <div class="api-box">
                         <strong>Endpoint utilizado:</strong>
-                        <code style="background: white; padding: 8px; display: block; border-radius: 4px; margin-top: 8px;">
-                            https://api.exchangerate-api.com/v4/latest/USD
-                        </code>
+                        <code>https://api.exchangerate-api.com/v4/latest/USD</code>
                     </div>
                     
                     <p><strong>Ubicación del código:</strong></p>
@@ -327,9 +725,7 @@
                     
                     <div class="api-box">
                         <strong>Endpoint utilizado:</strong>
-                        <code style="background: white; padding: 8px; display: block; border-radius: 4px; margin-top: 8px;">
-                            https://date.nager.at/api/v3/PublicHolidays/2025/CR
-                        </code>
+                        <code>https://date.nager.at/api/v3/PublicHolidays/2025/CR</code>
                     </div>
                     
                     <p><strong>Ubicación del código:</strong></p>
@@ -372,7 +768,7 @@
                     </ul>
 
                     <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
-                    <span class="file-path">📁 index.html</span> <span style="color: #666;">(Sección "Información Importante")</span>
+                    <span class="file-path">📁 index.html</span>
                 </div>
             </div>
         </div>
@@ -381,14 +777,13 @@
         <div class="section">
             <h2 class="section-title">
                 <span class="section-number">2</span>
-                Archivos JSON Locales (API REST Local)
+                <span>Archivos JSON Locales</span>
             </h2>
             
             <div class="section-content">
                 <p style="margin-bottom: 25px; font-size: 16px; color: #555;">
                     Se crearon <strong>archivos JSON</strong> dentro del proyecto que se consumen mediante 
-                    <span class="highlight">fetch()</span> simulando un API REST local. Esto permite cargar 
-                    contenido dinámicamente sin recargar la página.
+                    <span class="highlight">fetch()</span> simulando un API REST local.
                 </p>
 
                 <!-- JSON 1: Servicios -->
@@ -407,13 +802,13 @@
                     <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
                     <ul class="feature-list">
                         <li>Carga dinámica de todos los servicios desde JSON</li>
-                        <li>Sistema de filtros por tipo (ALL, MAQUINARIA, MATERIALES, MUDANZAS)</li>
+                        <li>Sistema de filtros por tipo</li>
                         <li>Renderizado dinámico de cards de servicios</li>
-                        <li>Imágenes, descripciones y precios cargados desde JSON</li>
-                        <li>Manejo de errores con función mostrarErrorCarga()</li>
+                        <li>Imágenes, descripciones y precios desde JSON</li>
+                        <li>Manejo de errores</li>
                     </ul>
 
-                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
+                    <p style="margin-top: 20px;"><strong>Página:</strong></p>
                     <span class="file-path">📁 services.html</span>
                 </div>
 
@@ -427,15 +822,14 @@
                     <p style="margin-top: 15px;"><strong>Script de consumo:</strong></p>
                     <span class="code-reference">fetch("assets/data/mis-fotos.json")</span>
                     
-                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
                     <ul class="feature-list">
                         <li>Carga dinámica de imagen personal</li>
-                        <li>Incluye descripción alternativa (alt) para accesibilidad</li>
-                        <li>Renderizado automático en contenedor específico</li>
-                        <li>Manejo de errores con mensaje informativo</li>
+                        <li>Descripción alternativa para accesibilidad</li>
+                        <li>Renderizado automático</li>
                     </ul>
 
-                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
+                    <p style="margin-top: 20px;"><strong>Página:</strong></p>
                     <span class="file-path">📁 about.html</span>
                 </div>
 
@@ -446,41 +840,15 @@
                     <p><strong>Archivo JSON:</strong></p>
                     <span class="file-path">📁 assets/data/about-media.json</span>
                     
-                    <p style="margin-top: 15px;"><strong>Script de consumo:</strong></p>
-                    <span class="code-reference">fetch('assets/data/about-media.json')</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad implementada:</strong></p>
+                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
                     <ul class="feature-list">
-                        <li>Carga de imagen de identidad corporativa</li>
-                        <li>Generación dinámica de galería de videos</li>
-                        <li>Creación automática de elementos video con controles</li>
-                        <li>Sistema responsive con Bootstrap grid (col-lg-4 col-md-6)</li>
-                        <li>Manejo de errores en consola</li>
+                        <li>Carga de imagen corporativa</li>
+                        <li>Galería de videos dinámica</li>
+                        <li>Sistema responsive con Bootstrap</li>
                     </ul>
 
-                    <p style="margin-top: 20px;"><strong>Página donde se visualiza:</strong></p>
-                    <span class="file-path">📁 about.html</span> <span style="color: #666;">(Sección "Acerca de" y Galería)</span>
-                </div>
-
-                <!-- Implementación técnica JSON -->
-                <div class="subsection">
-                    <h3>⚙️ Implementación Técnica</h3>
-                    
-                    <p><strong>Características técnicas:</strong></p>
-                    <ul class="feature-list">
-                        <li>Uso de <span class="highlight">fetch() API</span> nativa de JavaScript</li>
-                        <li>Conversión de respuesta con <span class="highlight">.json()</span></li>
-                        <li>Manipulación del DOM con <span class="highlight">innerHTML</span></li>
-                        <li>Creación dinámica de elementos con <span class="highlight">createElement()</span></li>
-                        <li>Promesas con .then() y .catch() para manejo de errores</li>
-                        <li>Console.log para depuración y seguimiento</li>
-                    </ul>
-
-                    <div class="implementation-note">
-                        <strong>💡 Ventaja de este enfoque:</strong>
-                        Los archivos JSON pueden actualizarse sin modificar el código JavaScript. 
-                        Esto facilita el mantenimiento y la escalabilidad del sitio web.
-                    </div>
+                    <p style="margin-top: 20px;"><strong>Página:</strong></p>
+                    <span class="file-path">📁 about.html</span>
                 </div>
             </div>
         </div>
@@ -489,238 +857,47 @@
         <div class="section">
             <h2 class="section-title">
                 <span class="section-number">3</span>
-                Biblioteca jQuery
+                <span>Biblioteca jQuery</span>
             </h2>
             
             <div class="section-content">
                 <p style="margin-bottom: 25px; font-size: 16px; color: #555;">
                     Se implementó <strong>jQuery 3.7.1</strong> para mejorar la interactividad y experiencia 
-                    de usuario del sitio web mediante efectos, animaciones y validaciones del DOM.
+                    de usuario del sitio web.
                 </p>
 
-                <!-- Archivo principal -->
                 <div class="api-box" style="background: #f0f0f0; border-color: #6c757d;">
-                    <strong style="color: #6c757d;">📁 Archivo principal de jQuery:</strong>
+                    <strong style="color: #6c757d;">📁 Archivo principal:</strong>
                     <span class="file-path">assets/js/jquery-effects.js</span>
                 </div>
 
-                <!-- Funcionalidad 1 -->
+                <!-- Funcionalidades jQuery -->
                 <div class="subsection">
-                    <h3>🎯 Navegación con Scroll Effect</h3>
+                    <h3>🎯 Funcionalidades Implementadas</h3>
                     
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$(window).scroll(function() {...})</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
                     <ul class="feature-list">
-                        <li>Detecta cuando el usuario hace scroll más de 100px</li>
-                        <li>Agrega clase <span class="highlight">.navbar-scrolled</span> al header</li>
-                        <li>Cambia el fondo del navbar a oscuro semi-transparente</li>
-                        <li>Reduce el tamaño del logo/sitename</li>
-                        <li>Agrega sombra para mejor visibilidad</li>
-                    </ul>
-
-                    <p style="margin-top: 20px;"><strong>CSS complementario:</strong></p>
-                    <span class="file-path">📁 assets/css/jquery-styles.css</span>
-                    <span class="code-reference">.navbar-scrolled</span>
-                </div>
-
-                <!-- Funcionalidad 2 -->
-                <div class="subsection">
-                    <h3>⚡ Smooth Scroll en Enlaces Internos</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('a[href^="#"]').on('click', function(e) {...})</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Selecciona todos los enlaces que apuntan a secciones internas (#)</li>
-                        <li>Previene el comportamiento por defecto del navegador</li>
-                        <li>Realiza scroll animado suave hacia la sección destino</li>
-                        <li>Ajusta 80px del top para compensar el navbar fijo</li>
-                        <li>Duración de animación: 800ms con efecto 'swing'</li>
+                        <li><strong>Scroll Effect:</strong> Navbar cambia al hacer scroll</li>
+                        <li><strong>Smooth Scroll:</strong> Navegación suave entre secciones</li>
+                        <li><strong>Card Hover:</strong> Efectos en tarjetas de servicios</li>
+                        <li><strong>Scroll to Top:</strong> Botón para volver arriba</li>
+                        <li><strong>Stats Animation:</strong> Animación de estadísticas</li>
+                        <li><strong>Parallax Effect:</strong> Efecto parallax en hero</li>
+                        <li><strong>Active Section:</strong> Indicador de sección activa</li>
+                        <li><strong>Button Effects:</strong> Efectos hover en botones</li>
+                        <li><strong>Lazy Loading:</strong> Carga optimizada de imágenes</li>
+                        <li><strong>Social Icons:</strong> Animación de iconos sociales</li>
                     </ul>
                 </div>
 
-                <!-- Funcionalidad 3 -->
                 <div class="subsection">
-                    <h3>🎴 Efectos Hover en Cards</h3>
+                    <h3>📄 Páginas con jQuery</h3>
                     
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('.services .card').hover(...)</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
                     <ul class="feature-list">
-                        <li>Detecta cuando el mouse entra/sale de una card de servicio</li>
-                        <li>Agrega clase <span class="highlight">.card-hover-effect</span></li>
-                        <li>Eleva la card con translateY(-10px)</li>
-                        <li>Aumenta la sombra para efecto de profundidad</li>
-                        <li>Hace zoom en la imagen (scale 1.1)</li>
-                        <li>Transiciones suaves de 0.4s</li>
+                        <li>index.html - Página principal</li>
+                        <li>about.html - Acerca de</li>
+                        <li>services.html - Servicios</li>
+                        <li>contact.html - Contacto</li>
                     </ul>
-                </div>
-
-                <!-- Funcionalidad 4 -->
-                <div class="subsection">
-                    <h3>⬆️ Botón Scroll to Top</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('#scroll-top').on('click', ...)</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Muestra el botón solo cuando scroll > 300px</li>
-                        <li>Usa fadeIn() y fadeOut() de jQuery</li>
-                        <li>Al hacer clic, anima el scroll a posición 0 (top)</li>
-                        <li>Duración de 800ms con efecto 'swing'</li>
-                        <li>Efecto hover con scale y sombra mejorada</li>
-                    </ul>
-                </div>
-
-                <!-- Funcionalidad 5 -->
-                <div class="subsection">
-                    <h3>📊 Animación de Estadísticas</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">function checkStatsVisibility()</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Detecta cuando los elementos .stats-item entran en el viewport</li>
-                        <li>Calcula la posición del scroll y altura de ventana</li>
-                        <li>Agrega clase .animated solo cuando son visibles</li>
-                        <li>Aplica animación bounceIn con CSS</li>
-                        <li>Evita repetir animación con verificación de clase</li>
-                    </ul>
-
-                    <p style="margin-top: 20px;"><strong>Animación CSS asociada:</strong></p>
-                    <span class="code-reference">@keyframes bounceIn</span>
-                </div>
-
-                <!-- Funcionalidad 6 -->
-                <div class="subsection">
-                    <h3>🌄 Efecto Parallax en Hero</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('.hero-bg').css({transform: ...})</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Lee la posición del scroll continuamente</li>
-                        <li>Aplica translateY al fondo hero con factor 0.3</li>
-                        <li>Reduce la opacidad gradualmente al hacer scroll</li>
-                        <li>Crea efecto de profundidad y movimiento</li>
-                    </ul>
-                </div>
-
-                <!-- Funcionalidad 7 -->
-                <div class="subsection">
-                    <h3>🎯 Indicador de Sección Activa</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('.navmenu a').each(function() {...})</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Monitorea el scroll y posición de cada sección</li>
-                        <li>Compara posición del viewport con secciones</li>
-                        <li>Agrega clase .active al enlace de navegación correspondiente</li>
-                        <li>Remueve clase .active de otros enlaces</li>
-                        <li>Crea subrayado animado con ::after en CSS</li>
-                    </ul>
-                </div>
-
-                <!-- Funcionalidad 8 -->
-                <div class="subsection">
-                    <h3>🔘 Efectos Hover en Botones</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('.btn, .btn-getstarted').hover(...)</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Aplica transformación al hacer hover</li>
-                        <li>Eleva el botón 2px con translateY</li>
-                        <li>Aumenta ligeramente el tamaño con scale(1.02)</li>
-                        <li>Agrega box-shadow para efecto de profundidad</li>
-                        <li>Transiciones suaves de 0.3s</li>
-                    </ul>
-                </div>
-
-                <!-- Funcionalidad 9 -->
-                <div class="subsection">
-                    <h3>🖼️ Lazy Loading de Imágenes</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('img').on('load', function() {...})</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Selecciona todas las imágenes del documento</li>
-                        <li>Inicia con opacity: 0 (invisible)</li>
-                        <li>Detecta cuando cada imagen termina de cargar</li>
-                        <li>Anima la opacidad a 1 con .animate()</li>
-                        <li>Verifica si la imagen ya estaba cargada (this.complete)</li>
-                    </ul>
-                </div>
-
-                <!-- Funcionalidad 10 -->
-                <div class="subsection">
-                    <h3>📱 Iconos Sociales Animados</h3>
-                    
-                    <p><strong>Código implementado:</strong></p>
-                    <span class="code-reference">$('.social-links a').hover(...)</span>
-                    
-                    <p style="margin-top: 20px;"><strong>Funcionalidad:</strong></p>
-                    <ul class="feature-list">
-                        <li>Detecta hover en iconos de redes sociales</li>
-                        <li>Eleva el icono 3px con translateY</li>
-                        <li>Aumenta tamaño con scale(1.1)</li>
-                        <li>Aplica animación pulse en CSS</li>
-                        <li>Transiciones suaves de 0.3s</li>
-                    </ul>
-                </div>
-
-                <!-- Resumen técnico jQuery -->
-                <div class="subsection">
-                    <h3>⚙️ Características Técnicas de jQuery</h3>
-                    
-                    <p><strong>Métodos jQuery utilizados:</strong></p>
-                    <ul class="feature-list">
-                        <li><span class="highlight">$(document).ready()</span> - Ejecuta código cuando DOM está listo</li>
-                        <li><span class="highlight">$(window).scroll()</span> - Detecta eventos de scroll</li>
-                        <li><span class="highlight">.hover()</span> - Maneja eventos mouseenter y mouseleave</li>
-                        <li><span class="highlight">.on('click')</span> - Adjunta event listeners</li>
-                        <li><span class="highlight">.animate()</span> - Crea animaciones personalizadas</li>
-                        <li><span class="highlight">.css()</span> - Manipula estilos CSS dinámicamente</li>
-                        <li><span class="highlight">.addClass() / .removeClass()</span> - Manipula clases</li>
-                        <li><span class="highlight">.fadeIn() / .fadeOut()</span> - Efectos de aparición</li>
-                        <li><span class="highlight">.each()</span> - Itera sobre elementos seleccionados</li>
-                        <li><span class="highlight">$(selector)</span> - Selección de elementos del DOM</li>
-                    </ul>
-
-                    <div class="implementation-note">
-                        <strong>💡 Ventajas de usar jQuery:</strong>
-                        jQuery simplifica la manipulación del DOM, manejo de eventos y animaciones. 
-                        Su sintaxis concisa reduce el código necesario y mejora la compatibilidad entre navegadores.
-                    </div>
-                </div>
-
-                <!-- Páginas donde se aplica -->
-                <div class="subsection">
-                    <h3>📄 Páginas Donde se Aplica</h3>
-                    
-                    <p><strong>jQuery está activo en todas las páginas del sitio:</strong></p>
-                    <ul class="feature-list">
-                        <li><span class="file-path">index.html</span> - Página principal (Home)</li>
-                        <li><span class="file-path">about.html</span> - Página Acerca de</li>
-                        <li><span class="file-path">services.html</span> - Página de Servicios</li>
-                        <li><span class="file-path">contact.html</span> - Página de Contacto</li>
-                    </ul>
-
-                    <p style="margin-top: 20px;"><strong>Archivos de jQuery:</strong></p>
-                    <span class="file-path">📁 assets/js/jquery-effects.js</span> <span style="color: #666;">(JavaScript)</span><br>
-                    <span class="file-path">📁 assets/css/jquery-styles.css</span> <span style="color: #666;">(Estilos CSS)</span>
                 </div>
             </div>
         </div>
@@ -729,92 +906,82 @@
         <div class="summary-box">
             <h3>✅ Resumen de Cumplimiento</h3>
             <p style="margin-bottom: 15px; color: #155724;">
-                El proyecto cumple satisfactoriamente con los tres requisitos solicitados:
+                El proyecto cumple con los tres requisitos:
             </p>
             <ul>
-                <li><strong>Requisito 1:</strong> Se implementaron 2 APIs REST externas (Tipo de Cambio y Días Feriados) que agregan valor al negocio</li>
-                <li><strong>Requisito 2:</strong> Se crearon 3 archivos JSON locales (services.json, mis-fotos.json, about-media.json) consumidos dinámicamente</li>
-                <li><strong>Requisito 3:</strong> Se implementó jQuery con 10+ funcionalidades diferentes para mejorar la experiencia de usuario</li>
+                <li><strong>Requisito 1:</strong> 2 APIs REST externas implementadas</li>
+                <li><strong>Requisito 2:</strong> 3 archivos JSON locales consumidos</li>
+                <li><strong>Requisito 3:</strong> jQuery con 10+ funcionalidades</li>
             </ul>
         </div>
 
         <!-- TABLA DE ARCHIVOS -->
-        <div style="margin-top: 40px;">
-            <h2 style="color: #002850; margin-bottom: 25px; font-size: 24px;">📂 Índice de Archivos Implementados</h2>
+        <div class="table-wrapper">
+            <h2>📂 Índice de Archivos</h2>
             
-            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <table>
                 <thead>
-                    <tr style="background: #002850; color: white;">
-                        <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Archivo</th>
-                        <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Descripción</th>
-                        <th style="padding: 15px; text-align: center; border: 1px solid #ddd;">Requisito</th>
+                    <tr>
+                        <th>Archivo</th>
+                        <th>Descripción</th>
+                        <th style="text-align: center;">Req.</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr style="background: #f8f9fa;">
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/js/info-importante.js</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">Consumo de APIs REST externas</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>1</strong></td>
+                    <tr>
+                        <td><code>assets/js/info-importante.js</code></td>
+                        <td>APIs REST externas</td>
+                        <td style="text-align: center;"><strong>1</strong></td>
                     </tr>
                     <tr>
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/data/services.json</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">JSON de servicios</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
-                    </tr>
-                    <tr style="background: #f8f9fa;">
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/data/mis-fotos.json</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">JSON de fotografías</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
+                        <td><code>assets/data/services.json</code></td>
+                        <td>JSON de servicios</td>
+                        <td style="text-align: center;"><strong>2</strong></td>
                     </tr>
                     <tr>
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/data/about-media.json</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">JSON de multimedia</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
-                    </tr>
-                    <tr style="background: #f8f9fa;">
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/js/services.js</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">Consumo de services.json</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>2</strong></td>
+                        <td><code>assets/data/mis-fotos.json</code></td>
+                        <td>JSON de fotografías</td>
+                        <td style="text-align: center;"><strong>2</strong></td>
                     </tr>
                     <tr>
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/js/jquery-effects.js</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">Implementación de jQuery</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>3</strong></td>
+                        <td><code>assets/data/about-media.json</code></td>
+                        <td>JSON de multimedia</td>
+                        <td style="text-align: center;"><strong>2</strong></td>
                     </tr>
-                    <tr style="background: #f8f9fa;">
-                        <td style="padding: 12px; border: 1px solid #ddd;"><code>assets/css/jquery-styles.css</code></td>
-                        <td style="padding: 12px; border: 1px solid #ddd;">Estilos para efectos jQuery</td>
-                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><strong>3</strong></td>
+                    <tr>
+                        <td><code>assets/js/services.js</code></td>
+                        <td>Consumo de services.json</td>
+                        <td style="text-align: center;"><strong>2</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>assets/js/jquery-effects.js</code></td>
+                        <td>Implementación de jQuery</td>
+                        <td style="text-align: center;"><strong>3</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>assets/css/jquery-styles.css</code></td>
+                        <td>Estilos para efectos jQuery</td>
+                        <td style="text-align: center;"><strong>3</strong></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <!-- CONCLUSIONES -->
-        <div style="margin-top: 50px; padding: 30px; background: #e7f3ff; border-radius: 8px; border-left: 5px solid #007bff;">
-            <h2 style="color: #007bff; margin-bottom: 20px; font-size: 24px;">💼 Conclusiones</h2>
-            <p style="color: #555; line-height: 1.8; margin-bottom: 15px;">
+        <div class="conclusion-box">
+            <h2>💼 Conclusiones</h2>
+            <p>
                 El proyecto de Transportes Montero integra exitosamente tecnologías modernas de desarrollo web, 
                 cumpliendo con todos los requisitos técnicos establecidos. La implementación demuestra:
             </p>
-            <ul style="list-style: none; padding-left: 0;">
-                <li style="padding: 8px 0; color: #555;">
-                    ✓ <strong>Consumo eficiente de APIs externas</strong> que agregan valor real al negocio
-                </li>
-                <li style="padding: 8px 0; color: #555;">
-                    ✓ <strong>Arquitectura escalable</strong> con contenido dinámico mediante JSON
-                </li>
-                <li style="padding: 8px 0; color: #555;">
-                    ✓ <strong>Experiencia de usuario mejorada</strong> con interacciones fluidas mediante jQuery
-                </li>
-                <li style="padding: 8px 0; color: #555;">
-                    ✓ <strong>Código limpio y documentado</strong> que facilita el mantenimiento
-                </li>
-                <li style="padding: 8px 0; color: #555;">
-                    ✓ <strong>Manejo robusto de errores</strong> en todas las operaciones asíncronas
-                </li>
+            <ul>
+                <li>✓ <strong>Consumo eficiente de APIs externas</strong> que agregan valor real al negocio</li>
+                <li>✓ <strong>Arquitectura escalable</strong> con contenido dinámico mediante JSON</li>
+                <li>✓ <strong>Experiencia de usuario mejorada</strong> con interacciones fluidas mediante jQuery</li>
+                <li>✓ <strong>Código limpio y documentado</strong> que facilita el mantenimiento</li>
+                <li>✓ <strong>Manejo robusto de errores</strong> en todas las operaciones asíncronas</li>
             </ul>
-            <p style="color: #555; line-height: 1.8; margin-top: 20px;">
+            <p style="margin-top: 20px;">
                 Cada funcionalidad fue diseñada pensando en la utilidad para los clientes de Transportes Montero, 
                 proporcionando información relevante y mejorando la navegación del sitio web.
             </p>
@@ -835,13 +1002,12 @@
     </div>
 
     <script>
-        // Imprimir automáticamente al cargar
-        window.onload = function() {
-            // Esperar un momento para que se carguen los estilos
-            setTimeout(() => {
-                window.print();
-            }, 500);
-        };
+        // Imprimir automáticamente al cargar (comentado por defecto)
+        // window.onload = function() {
+        //     setTimeout(() => {
+        //         window.print();
+        //     }, 500);
+        // };
     </script>
 </body>
 </html>
